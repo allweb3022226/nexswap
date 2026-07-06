@@ -1,0 +1,112 @@
+#!/usr/bin/env node
+
+/**
+ * 依赖模块
+ */
+const db = require('../db/db.js')
+const { startMarketSyncTask } = require('../services/market/syncTask')
+const { startMarketIconSyncTask } = require('../services/market/marketIconSyncTask')
+const { startTokenIconSyncTask } = require('../services/changelly/tokenIconSyncTask')
+const { startSettlementReconcileJob } = require('../services/settlement/SettlementReconcileJob')
+const getTokenInfoRouter = require('../routes/api/swap/GetTokenInfo')
+ 
+//启动服务-优先启动数据库
+db(()=>{
+
+var app = require('../app');
+var debug = require('debug')('myprogram:server');
+var http = require('http');
+
+/**
+ * 从环境变量读取端口，并设置到 Express 应用上
+ */
+
+var port = normalizePort(process.env.PORT || '3000');
+app.set('port', port);
+
+/**
+ * 创建 HTTP 服务器
+ */
+
+var server = http.createServer(app);
+
+/**
+ * 在指定端口上监听（默认监听所有网卡）
+ */
+
+server.listen(port);
+server.on('error', onError);
+server.on('listening', onListening);
+
+// 启动行情同步定时任务（不影响主业务接口）
+startMarketSyncTask()
+// 市场行情图标本地化（需 MARKET_ICON_SYNC_ENABLED=true）
+startMarketIconSyncTask()
+// 启动代币信息定时同步（与 HTTP /tokens/sync 共用同一套写入逻辑）
+getTokenInfoRouter.startCoinsSyncTask()
+// 代币图标补全（需 ICON_SYNC_ENABLED=true）
+startTokenIconSyncTask()
+// finished 订单结算扫库兜底（pending/failed/processing 超时）
+startSettlementReconcileJob()
+
+/**
+ * 将端口值规范化为数字、命名管道字符串或 false
+ */
+
+function normalizePort(val) {
+  var port = parseInt(val, 10);
+
+  if (isNaN(port)) {
+    // 命名管道
+    return val;
+  }
+
+  if (port >= 0) {
+    // 端口号
+    return port;
+  }
+
+  return false;
+}
+
+/**
+ * HTTP 服务器 error 事件的回调
+ */
+
+function onError(error) {
+  if (error.syscall !== 'listen') {
+    throw error;
+  }
+
+  var bind = typeof port === 'string'
+    ? 'Pipe ' + port
+    : 'Port ' + port;
+
+  // 对常见 listen 错误输出可读提示
+  switch (error.code) {
+    case 'EACCES':
+      console.error(bind + ' requires elevated privileges');
+      process.exit(1);
+      break;
+    case 'EADDRINUSE':
+      console.error(bind + ' is already in use');
+      process.exit(1);
+      break;
+    default:
+      throw error;
+  }
+}
+
+/**
+ * HTTP 服务器 listening 事件的回调
+ */
+
+function onListening() {
+  var addr = server.address();
+  var bind = typeof addr === 'string'
+    ? 'pipe ' + addr
+    : 'port ' + addr.port;
+  debug('Listening on ' + bind);
+}
+
+})

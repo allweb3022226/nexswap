@@ -1,0 +1,29 @@
+{
+  "name": "nexswap",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Instant crypto exchange — Vue 3 + Vite H5",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "vant": "^4.9.21",
+    "vue": "^3.5.13",
+    "vue-i18n": "^11.4.0",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "postcss": "^8.4.49",
+    "postcss-px-to-viewport": "^1.1.1",
+    "sass": "^1.83.0",
+    "vite": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

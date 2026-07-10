@@ -4,7 +4,8 @@
  * 管理员认证
  *
  * POST /api/admin/register  body: { username, password }  首次创建管理员
- * POST /api/admin/login     body: { username, password }  登录并签发 JWT
+ * POST /api/admin/login          body: { username, password }  登录并签发 JWT
+ * POST /api/admin/change-password  body: { newPassword }  需 Bearer token
  */
 
 const router = require('express').Router();
@@ -12,6 +13,7 @@ const AdminModel = require('../../../models/AdminModel')
 const bcrypt = require('bcrypt')
 const { createAccessToken } = require('../../../services/auth/token')
 const { authLimiter } = require('../../../middlewares/rateLimit')
+const checkToken = require('../../../middlewares/checkTokenMiddle')
 
 // 注册管理员（首次初始化用）
 router.post('/register', authLimiter, async (req, res) => {
@@ -115,6 +117,57 @@ router.post('/login', authLimiter, async (req, res) => {
 
 })
 
+// POST /api/admin/change-password — 修改当前登录管理员密码
+router.post('/change-password', authLimiter, checkToken, async (req, res) => {
+  try {
+    // 步骤 1：取当前管理员 id（checkToken 写入 req.user）
+    const adminId = req.user._id;
+    const { newPassword } = req.body || {};
+
+    // 步骤 2：参数清洗
+    const password = newPassword != null ? String(newPassword).trim() : '';
+
+    // 步骤 3：校验新密码
+    if (!password || password.length < 6) {
+      return res.status(400).json({
+        code: 400,
+        msg: '密码至少 6 位',
+        data: null,
+      });
+    }
+
+    // 步骤 4：确认是 admins 表中的有效账号
+    const adminUser = await AdminModel.findById(adminId)
+      .select('role status')
+      .lean();
+
+    if (!adminUser) {
+      return res.status(404).json({ code: 404, msg: '用户不存在', data: null });
+    }
+    if (adminUser.status === 'disabled') {
+      return res.status(403).json({ code: 403, msg: '账号已禁用', data: null });
+    }
+
+    // 步骤 5：加密并写库
+    const passwordHashed = await bcrypt.hash(password, 10);
+    await AdminModel.updateOne(
+      { _id: adminId },
+      { $set: { password: passwordHashed } }
+    );
+
+    return res.status(200).json({
+      code: 200,
+      msg: '更新密码成功',
+      data: null,
+    });
+  } catch {
+    return res.status(500).json({
+      code: 500,
+      msg: '更新失败,请稍后再试',
+      data: null,
+    });
+  }
+});
 
 module.exports = router;
 /*

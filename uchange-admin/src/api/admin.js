@@ -4,6 +4,12 @@ export function adminLogin(body) {
   return request('POST', '/admin/login', { body }).then((r) => r.data)
 }
 
+export function changeAdminPassword(newPassword) {
+  return request('POST', '/admin/change-password', {
+    body: { newPassword },
+  }).then((r) => r.data)
+}
+
 export function fetchDashboardStats() {
   return request('GET', '/admin/dashboard/stats').then((r) => normalizeDashboardStats(r.data))
 }

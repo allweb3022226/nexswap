@@ -269,7 +269,7 @@ router.patch('/:id/status', async (req, res) => {
 });
 
 
-// PATCH /api/admin/users/:id/level — 设置级差级别
+// PATCH /api/admin/users/:id/level — 设置等级
 router.patch('/:id/level', async (req, res) => {
   try {
     const id = String(req.params.id ?? '').trim();

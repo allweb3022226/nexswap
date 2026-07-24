@@ -1,6 +1,9 @@
+require('dotenv').config();
+
 const express = require('express');
 const path = require('path');
 const cookieParser = require('cookie-parser');
+const cors = require('cors');
 const logger = require('morgan');
 
 const userRouter = require('./routes/api/swap/User')
@@ -29,6 +32,22 @@ const app = express();
 // 这样 express-rate-limit 才能拿到真实客户端 IP；如果未来在 CDN 后面，
 // 可改成 1（信任最近一层代理）或具体 CIDR。
 app.set('trust proxy', 'loopback');
+
+// 网页跨域白名单：CORS_ORIGINS=https://www.agccai.cc,https://dapp.agccai.cc
+const corsOrigins = (process.env.CORS_ORIGINS || '')
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean);
+
+app.use(cors({
+  origin(origin, callback) {
+    if (!origin) return callback(null, true);
+    if (corsOrigins.includes(origin)) return callback(null, true);
+    return callback(null, false);
+  },
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+}));
 
 app.use(logger('dev'));
 app.use(express.json());

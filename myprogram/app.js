@@ -1,7 +1,8 @@
-require('dotenv').config();
+const path = require('path');
+// 固定从 myprogram 目录读 .env，避免从别的 cwd 启动时白名单为空
+require('dotenv').config({ path: path.join(__dirname, '.env') });
 
 const express = require('express');
-const path = require('path');
 const cookieParser = require('cookie-parser');
 const cors = require('cors');
 const logger = require('morgan');
@@ -33,20 +34,26 @@ const app = express();
 // 可改成 1（信任最近一层代理）或具体 CIDR。
 app.set('trust proxy', 'loopback');
 
-// 网页跨域白名单：CORS_ORIGINS=https://www.agccai.cc,https://dapp.agccai.cc
+// 网页跨域白名单（填前端源，不是接口域名）
+// 例：CORS_ORIGINS=https://www.agccai.cc,https://dapp.agccai.cc
 const corsOrigins = (process.env.CORS_ORIGINS || '')
   .split(',')
-  .map((s) => s.trim())
+  .map((s) => s.trim().replace(/\/$/, ''))
   .filter(Boolean);
+
+console.log('[cors] allowed origins:', corsOrigins.length ? corsOrigins.join(' | ') : '(empty — all browser origins denied)');
 
 app.use(cors({
   origin(origin, callback) {
     if (!origin) return callback(null, true);
     if (corsOrigins.includes(origin)) return callback(null, true);
+    console.warn('[cors] blocked origin:', origin);
     return callback(null, false);
   },
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
+  // 不限制 allowedHeaders，按预检请求头回显，避免多一个自定义头就失败
+  credentials: true,
+  optionsSuccessStatus: 204,
 }));
 
 app.use(logger('dev'));

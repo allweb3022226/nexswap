@@ -164,7 +164,8 @@ router.post('/transactions/status/sync', statusPollLimiter, async function(req, 
 });
 
 router.post('/transactions/status/get_status', statusPollLimiter, async function (req, res) {
-    const id = normalizeSingleString(req.body && req.body.id, 'id');
+    try {
+        const id = normalizeSingleString(req.body && req.body.id, 'id');
         if (!id) {
             return res.status(400).json({
                 code: 400,
@@ -173,12 +174,27 @@ router.post('/transactions/status/get_status', statusPollLimiter, async function
             });
         }
 
-        const status = await changellyClient.getTransactions({ id })
-        res.status(200).json({
-            code:200,
-            msg:"查询成功",
-            data:status
-        })
-})
+        const status = await changellyClient.getTransactions({ id });
+        return res.status(200).json({
+            code: 200,
+            msg: '查询成功',
+            data: status
+        });
+    } catch (error) {
+        if (String(error.message || '').includes('仅支持单值，不支持数组')) {
+            return res.status(400).json({
+                code: 400,
+                msg: error.message,
+                data: null
+            });
+        }
+        const httpStatus = error.httpStatus || 500;
+        return res.status(httpStatus).json({
+            code: httpStatus,
+            msg: '查询状态失败',
+            data: error.message
+        });
+    }
+});
 
 module.exports = router;

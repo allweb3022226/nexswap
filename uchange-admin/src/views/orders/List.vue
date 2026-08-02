@@ -84,6 +84,19 @@
         <el-table-column label="时间" width="170">
           <template #default="{ row }">{{ formatDateTime(row.updatedAt) }}</template>
         </el-table-column>
+        <el-table-column label="操作" width="110" fixed="right">
+          <template #default="{ row }">
+            <el-button
+              type="primary"
+              link
+              :loading="syncingId === row.id"
+              :disabled="!row.id || Boolean(syncingId)"
+              @click="handleSync(row)"
+            >
+              同步订单
+            </el-button>
+          </template>
+        </el-table-column>
       </el-table>
 
       <div class="pager">
@@ -104,10 +117,11 @@
 <script setup>
 import { onMounted, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { fetchOrders } from '@/api/admin.js'
-import { formatDateTime, truncateMiddle } from '@/utils/constants.js'
+import { fetchOrders, syncOrderStatus } from '@/api/admin.js'
+import { formatDateTime, truncateMiddle, ORDER_STATUS_MAP } from '@/utils/constants.js'
 
 const loading = ref(false)
+const syncingId = ref('')
 const list = ref([])
 const total = ref(0)
 const page = ref(1)
@@ -139,6 +153,21 @@ function formatNum(n) {
   return v.toLocaleString('en-US', { maximumFractionDigits: 4 })
 }
 
+function applySyncResult(row, data) {
+  if (!row || !data) return
+  if (data.status) row.status = data.status
+  const result = data.result
+  if (!result || typeof result !== 'object') return
+  if (result.amountFrom != null) row.amountFrom = result.amountFrom
+  if (result.amountTo != null) row.amountTo = result.amountTo
+  if (result.payoutAddress != null) row.payoutAddress = result.payoutAddress
+  if (result.payoutHashLink != null) row.payoutHashLink = result.payoutHashLink
+  if (result.updatedAt != null) row.updatedAt = result.updatedAt
+  if (result.currencyFrom != null) row.currencyFrom = result.currencyFrom
+  if (result.currencyTo != null) row.currencyTo = result.currencyTo
+  if (result.type != null) row.type = result.type
+}
+
 function buildQuery() {
   const q = { page: page.value, pageSize: pageSize.value }
   Object.entries(filters).forEach(([k, v]) => {
@@ -159,6 +188,25 @@ async function loadData() {
     ElMessage.error(err?.msg || '加载失败')
   } finally {
     loading.value = false
+  }
+}
+
+async function handleSync(row) {
+  if (!row?.id || syncingId.value) return
+  syncingId.value = row.id
+  try {
+    const data = await syncOrderStatus(row.id)
+    applySyncResult(row, data)
+    const statusText = ORDER_STATUS_MAP[data?.status] || data?.status || '—'
+    ElMessage.success(
+      data?.statusChanged
+        ? `同步成功：${statusText}`
+        : `状态未变化：${statusText}`
+    )
+  } catch (err) {
+    ElMessage.error(err?.msg || '同步失败')
+  } finally {
+    syncingId.value = ''
   }
 }
 

@@ -112,6 +112,13 @@ export function fetchOrders(query) {
   return request('GET', '/admin/orders', { query }).then((r) => normalizeOrderList(r.data))
 }
 
+/** 同步订单状态与详情：复用现有 POST /api/transactions/status/sync */
+export function syncOrderStatus(id) {
+  return request('POST', '/transactions/status/sync', {
+    body: { id },
+  }).then((r) => r.data)
+}
+
 /** 订单列表：对齐 GET /api/admin/orders 返回结构 */
 function normalizeOrderList(raw = {}) {
   return {

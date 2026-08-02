@@ -7,14 +7,24 @@
         <template #header>
           <div class="header-row">
             <span>订单概要</span>
-            <el-button
-              v-if="canRetry"
-              type="warning"
-              size="small"
-              @click="handleRetry"
-            >
-              重试结算
-            </el-button>
+            <div class="header-actions">
+              <el-button
+                type="primary"
+                size="small"
+                :loading="syncing"
+                @click="handleSync"
+              >
+                同步订单
+              </el-button>
+              <el-button
+                v-if="canRetry"
+                type="warning"
+                size="small"
+                @click="handleRetry"
+              >
+                重试结算
+              </el-button>
+            </div>
           </div>
         </template>
         <el-descriptions :column="3" border>
@@ -111,7 +121,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { fetchOrderDetail, retryOrderSettlement } from '@/api/admin.js'
+import { fetchOrderDetail, retryOrderSettlement, syncOrderStatus } from '@/api/admin.js'
 import {
   formatDateTime,
   ORDER_STATUS_MAP,
@@ -123,6 +133,7 @@ import {
 
 const route = useRoute()
 const loading = ref(false)
+const syncing = ref(false)
 const order = ref(null)
 
 const canRetry = computed(() => {
@@ -138,6 +149,32 @@ function settlementTagType(s) {
   return 'info'
 }
 
+function applySyncResult(data) {
+  if (!order.value || !data) return
+  if (data.status) order.value.status = data.status
+  const result = data.result
+  if (!result || typeof result !== 'object') return
+  const fields = [
+    'amountExpectedFrom',
+    'amountExpectedTo',
+    'amountFrom',
+    'amountTo',
+    'payinAddress',
+    'payoutAddress',
+    'payinHash',
+    'payoutHash',
+    'fromCoin',
+    'toCoin',
+    'fromNetwork',
+    'toNetwork',
+    'type',
+    'updatedAt',
+  ]
+  for (const key of fields) {
+    if (result[key] != null) order.value[key] = result[key]
+  }
+}
+
 async function loadData() {
   loading.value = true
   try {
@@ -146,6 +183,25 @@ async function loadData() {
     ElMessage.error(err?.msg || '加载失败')
   } finally {
     loading.value = false
+  }
+}
+
+async function handleSync() {
+  if (!order.value?.id || syncing.value) return
+  syncing.value = true
+  try {
+    const data = await syncOrderStatus(order.value.id)
+    applySyncResult(data)
+    const statusText = ORDER_STATUS_MAP[data?.status] || data?.status || '—'
+    ElMessage.success(
+      data?.statusChanged
+        ? `同步成功：${statusText}`
+        : `状态未变化：${statusText}`
+    )
+  } catch (err) {
+    ElMessage.error(err?.msg || '同步失败')
+  } finally {
+    syncing.value = false
   }
 }
 
@@ -174,6 +230,10 @@ onMounted(loadData)
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+.header-actions {
+  display: flex;
+  gap: 8px;
 }
 .mono {
   font-family: ui-monospace, monospace;

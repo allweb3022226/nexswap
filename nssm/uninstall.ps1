@@ -17,6 +17,9 @@ if (-not (Test-Path $nssmExe)) {
 & $nssmExe stop NexswapBackend 2>$null | Out-Null
 & $nssmExe remove NexswapBackend confirm
 
+& $nssmExe stop AgccBackend 2>$null | Out-Null
+& $nssmExe remove AgccBackend confirm
+
 & $nssmExe stop NexswapCaddy 2>$null | Out-Null
 & $nssmExe remove NexswapCaddy confirm
 

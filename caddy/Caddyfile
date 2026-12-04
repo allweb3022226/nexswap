@@ -1,12 +1,11 @@
 # =============================================================================
-# Nexswap Caddyfile
+# Uchange & AGCC Caddyfile（多项目共机，默认 Cloudflare Flexible 80 端口回源）
 #
-# 默认监听 :80（支持 localhost、服务器 IP 及任意指向本机的域名 HTTP 访问）
-# 若需 Caddy 自动申请并续期 HTTPS 证书，请将 :80 改为你的真实域名，例如：
-#   www.uchange.cc {
+# 若需 Caddy 自动申请并续期 HTTPS 证书（不用 Cloudflare Flexible），
+# 请去掉域名前的 http://，例如：www.uchange.cc {
 # =============================================================================
 
-:80 {
+http://www.uchange.cc, http://uchange.cc {
 	encode zstd gzip
 
 	# 代币图标：../uchange-backend/public/icons/
@@ -60,5 +59,36 @@
 		header @spa_static Cache-Control "public, max-age=2592000"
 		try_files {path} {path}/ /index.html
 		file_server
+	}
+}
+
+# =============================================================================
+# AGCC Market News API（127.0.0.1:3002）
+# =============================================================================
+
+http://api.agccai.cc {
+	encode zstd gzip
+
+	# 行情图标：../AGCC-market-news/public/market-icons/
+	handle_path /api/v2/market/icons/* {
+		root * ../AGCC-market-news/public/market-icons
+		header Cache-Control "public, max-age=604800"
+		header Access-Control-Allow-Origin *
+		header Access-Control-Allow-Methods "GET, OPTIONS"
+		file_server
+	}
+
+	# Alchemy Webhook：关闭缓冲透传原始 body
+	handle /agcc/webhook {
+		reverse_proxy 127.0.0.1:3002 {
+			flush_interval -1
+		}
+	}
+
+	# 其余 API 请求反代到 3002
+	handle {
+		reverse_proxy 127.0.0.1:3002 {
+			flush_interval -1
+		}
 	}
 }

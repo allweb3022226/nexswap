@@ -142,17 +142,6 @@
           <polyline points="9 18 15 12 9 6"></polyline>
         </svg>
       </div>
-      <div class="menu-item purge-item" @click="triggerPurge">
-        <div class="menu-left">
-          <svg class="menu-svg-icon hazard-glow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
-            <line x1="12" y1="9" x2="12" y2="13"></line>
-            <line x1="12" y1="17" x2="12.01" y2="17"></line>
-          </svg>
-          <span class="menu-text">{{ $t('profile.purgeData') }}</span>
-        </div>
-        <span class="menu-arrow text-danger">Clear</span>
-      </div>
       <div class="menu-item" @click="$router.push('/profile/bind-email')">
         <div class="menu-left">
           <svg class="menu-svg-icon cyan-glow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -183,6 +172,17 @@
             <polyline points="9 18 15 12 9 6"></polyline>
           </svg>
         </div>
+      </div>
+      <div class="menu-item purge-item" @click="triggerPurge">
+        <div class="menu-left">
+          <svg class="menu-svg-icon hazard-glow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <span class="menu-text">{{ $t('profile.purgeData') }}</span>
+        </div>
+        <span class="menu-arrow text-danger">Clear</span>
       </div>
     </div>
 
@@ -1038,9 +1038,10 @@ const copyLink = () => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  min-height: 52px;
-  padding: 20px 24px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+  box-sizing: border-box;
+  min-height: 0;
+  padding: 22px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
   cursor: pointer;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   
@@ -1550,8 +1551,8 @@ const copyLink = () => {
   }
 
   .menu-item {
-    min-height: 12.8vw;
-    padding: 3.2vw 4.26vw;
+    min-height: 0;
+    padding: 2.4cqw 4.26cqw;
 
     .menu-left {
       gap: 3.2vw;

@@ -33,6 +33,10 @@ export default {
     invalidAddress: '유효하지 않은 주소입니다',
     addressError: '주소 오류',
     taglineAnonymous: '익명',
+    privacyEngineTitle: 'UCHANGE 프라이버시 엔진',
+    privacyRunning: '작동 중',
+    privacyLine1: '익명 난독화 레이어 활성화...',
+    privacyTarget: '대상:',
     taglineEfficient: '효율',
     taglineAntiTrack: '추적 방지',
     cta: {

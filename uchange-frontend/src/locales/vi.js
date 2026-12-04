@@ -33,6 +33,10 @@ export default {
     invalidAddress: 'Địa chỉ không hợp lệ',
     addressError: 'Lỗi địa chỉ',
     taglineAnonymous: 'Ẩn danh',
+    privacyEngineTitle: 'UCHANGE PRIVACY ENGINE',
+    privacyRunning: 'ĐANG CHẠY',
+    privacyLine1: 'Lớp làm nhiễu ẩn danh đã bật...',
+    privacyTarget: 'Mục tiêu:',
     taglineEfficient: 'Hiệu quả',
     taglineAntiTrack: 'Chống theo dõi',
     cta: {

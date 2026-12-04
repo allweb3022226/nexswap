@@ -459,15 +459,15 @@ const copyLink = () => {
   
   .guest-register-btn-wide {
     width: 100%;
-    height: 52px;
+    height: 84px;
     background: var(--grad-btn);
-    color: #fff;
+    color: #041A12;
     border: none;
-    border-radius: 16px;
-    font-size: 20px;
-    font-weight: 600;
+    border-radius: 18px;
+    font-size: 24px;
+    font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 4px 16px rgba(16, 185, 129, 0.2);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.22);
     transition: all 0.2s;
     
     &:active {
@@ -556,12 +556,12 @@ const copyLink = () => {
 
 .login-btn {
   background: var(--grad-btn);
-  color: #fff;
+  color: #041A12;
   border: none;
-  padding: 10px 20px;
-  border-radius: 16px;
-  font-size: 16px;
-  font-weight: 500;
+  padding: 28px 24px;
+  border-radius: 18px;
+  font-size: 24px;
+  font-weight: 700;
   cursor: pointer;
 }
 

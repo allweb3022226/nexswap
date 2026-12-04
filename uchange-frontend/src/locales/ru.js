@@ -33,6 +33,10 @@ export default {
     invalidAddress: 'Неверный адрес',
     addressError: 'Ошибка адреса',
     taglineAnonymous: 'Анонимность',
+    privacyEngineTitle: 'UCHANGE PRIVACY ENGINE',
+    privacyRunning: 'АКТИВЕН',
+    privacyLine1: 'Слой обфускации приватности активен...',
+    privacyTarget: 'Цель:',
     taglineEfficient: 'Эффективность',
     taglineAntiTrack: 'Защита от отслеживания',
     cta: {

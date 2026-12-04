@@ -33,6 +33,10 @@ export default {
     invalidAddress: '無効なアドレスです',
     addressError: 'アドレスが正しくありません',
     taglineAnonymous: '匿名',
+    privacyEngineTitle: 'UCHANGE プライバシーエンジン',
+    privacyRunning: '稼働中',
+    privacyLine1: '匿名難読化レイヤー有効...',
+    privacyTarget: 'ターゲット:',
     taglineEfficient: '高効率',
     taglineAntiTrack: '追跡防止',
     cta: {

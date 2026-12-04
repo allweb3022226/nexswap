@@ -33,6 +33,10 @@ export default {
     invalidAddress: '地址無效',
     addressError: '地址錯誤',
     taglineAnonymous: '匿名',
+    privacyEngineTitle: 'UCHANGE 隱私引擎',
+    privacyRunning: '運行中',
+    privacyLine1: '隱匿混淆層已啟用...',
+    privacyTarget: '目標:',
     taglineEfficient: '無痕',
     taglineAntiTrack: '防追蹤',
     cta: {

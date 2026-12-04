@@ -33,6 +33,10 @@ export default {
     invalidAddress: 'Invalid address',
     addressError: 'Invalid address',
     taglineAnonymous: 'Anonymous',
+    privacyEngineTitle: 'UCHANGE PRIVACY ENGINE',
+    privacyRunning: 'ACTIVE',
+    privacyLine1: 'Privacy obfuscation layer active...',
+    privacyTarget: 'Target:',
     taglineEfficient: 'Traceless',
     taglineAntiTrack: 'Anti-tracking',
     cta: {

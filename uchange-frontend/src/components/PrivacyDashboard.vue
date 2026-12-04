@@ -1,94 +1,215 @@
 <template>
-  <div class="privacy-strip">
-    <div class="privacy-pill">
-      <div class="pill-left">
-        <span class="shield-dot" />
-        <span class="pill-title">UCHANGE PRIVACY</span>
+  <div class="privacy-wrap">
+    <div class="privacy-card">
+      <div class="dash-header">
+        <div class="dash-left">
+          <div class="dash-dots">
+            <span class="dot red" />
+            <span class="dot yellow" />
+            <span class="dot green" />
+          </div>
+          <span class="dash-title">{{ $t('swap.privacyEngineTitle') }}</span>
+        </div>
+        <div class="dash-status">
+          <span class="status-dot" />
+          <span class="status-text">{{ $t('swap.privacyRunning') }}</span>
+        </div>
       </div>
-      <div class="pill-tags">
-        <span class="pill-tag">{{ $t('swap.taglineAnonymous') }}</span>
-        <span class="pill-sep">·</span>
-        <span class="pill-tag">{{ $t('swap.taglineEfficient') }}</span>
-        <span class="pill-sep">·</span>
-        <span class="pill-tag">{{ $t('swap.taglineAntiTrack') }}</span>
+
+      <div class="term-body">
+        <div class="term-line term-line--primary">
+          <span class="term-prompt">&gt;</span>
+          <span>{{ $t('swap.privacyLine1') }}</span>
+          <span class="cursor">_</span>
+        </div>
+        <div class="term-line term-line--target">
+          <span class="term-prompt">&gt;</span>
+          <span class="term-label">{{ $t('swap.privacyTarget') }}</span>
+        </div>
+        <div class="term-addr-line">{{ currentHash }}</div>
       </div>
     </div>
   </div>
 </template>
 
 <script>
+const SAMPLE_HASHES = [
+  '0xbEf7ad4fbFd4CbC8...105c8FaeAaF3',
+  '0x71C840aB5F984a96...df97A2E9B97aE',
+  '0x94a2E1F0c8bD73A2...4e19C0b821D4F',
+]
+
 export default {
-  name: 'PrivacyDashboard'
+  name: 'PrivacyDashboard',
+  data() {
+    return {
+      hashIndex: 0,
+      timer: null,
+    }
+  },
+  computed: {
+    currentHash() {
+      return SAMPLE_HASHES[this.hashIndex]
+    },
+  },
+  mounted() {
+    this.timer = setInterval(() => {
+      this.hashIndex = (this.hashIndex + 1) % SAMPLE_HASHES.length
+    }, 3500)
+  },
+  beforeUnmount() {
+    clearInterval(this.timer)
+  },
 }
 </script>
 
 <style scoped>
-.privacy-strip {
+.privacy-wrap {
   width: 100%;
   margin-bottom: 14px;
   box-sizing: border-box;
 }
 
-.privacy-pill {
+.privacy-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+  padding: 16px 20px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.24);
+}
+
+.dash-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 12px 18px;
-  background: rgba(19, 23, 29, 0.86);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(16, 185, 129, 0.16);
-  border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.22);
+  gap: 10px;
+  margin-bottom: 12px;
 }
 
-.pill-left {
+.dash-left {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  min-width: 0;
+}
+
+.dash-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   flex-shrink: 0;
 }
 
-.shield-dot {
-  width: 8px;
-  height: 8px;
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.dot.red { background: #FF5F56; }
+.dot.yellow { background: #FFBD2E; }
+.dot.green { background: #10B981; }
+
+.dash-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dash-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  flex-shrink: 0;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: var(--accent-emerald);
-  box-shadow: 0 0 8px rgba(16, 185, 129, 0.65);
-  animation: pulse-dot 2.4s infinite;
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.75);
+  animation: pulse-dot 2s infinite;
 }
 
 @keyframes pulse-dot {
   0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.55; transform: scale(0.9); }
+  50% { opacity: 0.45; transform: scale(0.85); }
 }
 
-.pill-title {
+.status-text {
   font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.8px;
-  color: var(--accent-emerald);
+  color: #34D399;
+  line-height: 1;
 }
 
-.pill-tags {
+.term-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.term-line {
   display: flex;
   align-items: center;
-  gap: 8px;
-  min-width: 0;
-  overflow: hidden;
-}
-
-.pill-tag {
+  gap: 6px;
   font-size: 14px;
-  font-weight: 500;
-  color: var(--text-secondary);
+  line-height: 1.4;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.pill-sep {
-  font-size: 14px;
+.term-prompt {
   color: var(--text-tertiary);
-  user-select: none;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.term-line--primary {
+  color: #34D399;
+  font-weight: 500;
+}
+
+.cursor {
+  display: inline-block;
+  color: #34D399;
+  animation: blink-cur 1s steps(1) infinite;
+}
+
+@keyframes blink-cur {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.term-line--target {
+  color: var(--text-secondary);
+}
+
+.term-label {
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.term-addr-line {
+  padding-left: 16px;
+  font-size: 13px;
+  color: #10B981;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 </style>

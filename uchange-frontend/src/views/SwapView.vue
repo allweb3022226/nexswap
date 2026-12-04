@@ -70,10 +70,7 @@
             @input="onFromInput"
           />
         </div>
-        <span
-          class="usd-hint"
-          :class="{ 'usd-hint--empty': !fromHint }"
-        >{{ fromHint || '\u200b' }}</span>
+        <span v-if="fromHint" class="usd-hint">{{ fromHint }}</span>
         <button type="button" class="embedded-flip embedded-flip-bottom" @click="flipCoins">
           <span class="flip-icon">⇅</span>
         </button>
@@ -120,10 +117,7 @@
             />
           </div>
         </div>
-        <span
-          class="usd-hint"
-          :class="{ 'usd-hint--empty': !toHint }"
-        >{{ toHint || '\u200b' }}</span>
+        <span v-if="toHint" class="usd-hint">{{ toHint }}</span>
       </div>
 
       <div class="rate-row">
@@ -1099,10 +1093,10 @@ export default {
   gap: 6px;
   height: 36px;
   box-sizing: border-box;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(16, 185, 129, 0.08);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.42);
   border-radius: 18px;
   padding: 0 12px;
   cursor: pointer;
@@ -1110,30 +1104,30 @@ export default {
   user-select: none;
 }
 .lang-switch:hover {
-  background: rgba(255, 255, 255, 0.09);
-  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.65);
 }
 .lang-icon {
   width: 17px;
   height: 17px;
-  color: var(--text-secondary);
+  color: #34D399;
   transition: color 0.2s ease;
 }
 .lang-switch:hover .lang-icon {
-  color: var(--text-primary);
+  color: #6EE7B7;
 }
 .lang-text {
   font-size: 14px;
   font-weight: 600;
-  color: var(--text-primary);
+  color: #34D399;
   transition: color 0.2s ease;
 }
 .lang-switch:hover .lang-text {
-  color: #fff;
+  color: #6EE7B7;
 }
 .lang-arrow {
   font-size: 12px;
-  color: var(--text-secondary);
+  color: #34D399;
   opacity: 0.85;
   transition: transform 0.2s ease;
 }
@@ -1306,8 +1300,9 @@ export default {
 .token-row {
   display: flex;
   flex-direction: row-reverse;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
+  gap: 12px;
   margin-bottom: 8px;
 }
 .token-chip {
@@ -1315,13 +1310,18 @@ export default {
   flex-direction: row;
   align-items: center;
   gap: 10px;
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  padding: 0;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 999px;
+  padding: 8px 14px 8px 10px;
   cursor: pointer;
+  flex-shrink: 0;
   transition: all 0.2s ease;
-  &:active { transform: scale(0.95); }
+  &:hover {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(16, 185, 129, 0.35);
+  }
+  &:active { transform: scale(0.96); }
 }
 .chip-meta {
   display: flex;
@@ -1336,8 +1336,8 @@ export default {
   gap: 6px;
 }
 .coin-av {
-  width: 56px;
-  height: 56px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -1345,17 +1345,17 @@ export default {
   flex-shrink: 0;
 }
 .av-text {
-  font-size: 22px;
+  font-size: 16px;
   font-weight: 700;
 }
 .coin-logo {
-  width: 90%;
-  height: 90%;
+  width: 92%;
+  height: 92%;
   object-fit: contain;
   display: block;
 }
 .chip-name {
-  font-size: 34px;
+  font-size: 26px;
   font-weight: 700;
   color: var(--text-primary);
   line-height: 1;
@@ -1384,10 +1384,10 @@ export default {
   background: var(--net-bg, #0052FF);
 }
 .chip-arrow {
-  font-size: 18px;
+  font-size: 14px;
   color: var(--text-secondary);
   margin-left: 0;
-  margin-top: 2px;
+  margin-top: 1px;
   line-height: 1;
 }
 
@@ -1431,6 +1431,7 @@ export default {
   min-width: 0;
   font-family: var(--font-main);
   outline: none;
+  cursor: default;
 }
 .receive-input::placeholder {
   color: var(--text-tertiary);
@@ -1446,17 +1447,12 @@ export default {
   100% { opacity: 0.6; }
 }
 .usd-hint {
-  font-size: 18px;
-  color: var(--text-tertiary);
+  font-size: 16px;
+  color: var(--accent-red);
   text-align: left;
   display: block;
-  margin-top: -8px;
-  min-height: 1.35em;
+  margin-top: 4px;
   line-height: 1.35;
-}
-.usd-hint--empty {
-  opacity: 0;
-  pointer-events: none;
 }
 
 .divider-row {
@@ -1499,9 +1495,11 @@ export default {
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 6px 0;
-  border-top: none;
-  margin-top: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  padding: 14px 20px;
+  margin-top: 12px;
 }
 .switch-area {
   display: flex;
@@ -1533,38 +1531,6 @@ export default {
   font-size: 16px;
   font-weight: 600;
   color: var(--text-primary);
-}
-.custom-switch {
-  width: 36px;
-  height: 20px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 20px;
-  position: relative;
-  transition: all 0.3s ease;
-  border: 1px solid var(--border-light);
-}
-.custom-switch.is-on {
-  background: var(--accent-emerald);
-  border-color: var(--accent-emerald);
-}
-.switch-knob {
-  width: 16px;
-  height: 16px;
-  background: #fff;
-  border-radius: 50%;
-  position: absolute;
-  top: 1px;
-  left: 2px;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-}
-.custom-switch.is-on .switch-knob {
-  transform: translateX(14px);
-}
-.switch-label {
-  font-size: 16px;
-  color: var(--text-secondary);
-  font-weight: 500;
 }
 
 .section-card {
@@ -1617,23 +1583,27 @@ export default {
   font-family: var(--font-main);
 }
 .paste-btn {
-  background: transparent;
-  padding: 10px 16px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.24);
+  border-radius: 10px;
+  padding: 8px 14px;
   flex-shrink: 0;
-  border: none;
   cursor: pointer;
   transition: all 0.2s ease;
-  margin-right: 4px;
+  margin-right: 12px;
+  &:hover {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: rgba(16, 185, 129, 0.4);
+  }
   &:active { transform: scale(0.95); }
 }
 .paste-btn:hover .paste-text {
-  color: #fff;
-  text-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+  color: #6EE7B7;
 }
 .paste-text {
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
-  color: var(--accent-emerald);
+  color: #34D399;
   transition: all 0.2s ease;
 }
 .addr-error {
@@ -1674,7 +1644,7 @@ export default {
   width: 100%;
   background: var(--grad-btn);
   border-radius: 22px;
-  padding: 24px;
+  padding: 32px 24px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1691,7 +1661,7 @@ export default {
   cursor: not-allowed;
 }
 .cta-text {
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 700;
   color: #041A12;
   letter-spacing: 0.3px;

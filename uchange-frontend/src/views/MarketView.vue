@@ -2,8 +2,17 @@
   <div class="page">
     <div class="market-toolbar">
       <div class="search-wrap">
-        <span class="search-icon">⌕</span>
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
         <input class="search-input" v-model="searchQuery" :placeholder="$t('market.searchPlaceholder')" />
+        <button v-if="searchQuery" type="button" class="search-clear" @click="searchQuery = ''" aria-label="Clear">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
       </div>
 
       <div class="sort-row">
@@ -13,10 +22,10 @@
             v-for="s in sorts"
             :key="s.key"
             class="sort-tab"
-            :class="{ 'sort-active': sortBy === s.key }"
-            @click="sortBy = s.key"
+            :class="{ 'sort-active': isSortActive(s.key) }"
+            @click="onSortClick(s.key)"
           >
-            <span class="sort-text">{{ $t(s.labelKey) }}</span>
+            <span class="sort-text">{{ getSortLabel(s) }}</span>
           </button>
         </div>
       </div>
@@ -93,8 +102,7 @@ export default {
       visibleCount: 20,
       sorts: [
         { key: 'market_cap', labelKey: 'market.sort.marketCap' },
-        { key: 'price_desc', labelKey: 'market.sort.priceDesc' },
-        { key: 'price_asc', labelKey: 'market.sort.priceAsc' },
+        { key: 'price', labelKey: 'market.columns.price' },
         { key: 'gain', labelKey: 'market.sort.gain' },
         { key: 'loss', labelKey: 'market.sort.loss' },
       ],
@@ -189,6 +197,25 @@ export default {
   methods: {
     fmtUsd,
     fmtChange,
+    isSortActive(key) {
+      if (key === 'price') return this.sortBy === 'price_desc' || this.sortBy === 'price_asc'
+      return this.sortBy === key
+    },
+    onSortClick(key) {
+      if (key === 'price') {
+        this.sortBy = this.sortBy === 'price_desc' ? 'price_asc' : 'price_desc'
+        return
+      }
+      this.sortBy = key
+    },
+    getSortLabel(s) {
+      if (s.key === 'price') {
+        if (this.sortBy === 'price_desc') return this.$t('market.sort.priceDesc')
+        if (this.sortBy === 'price_asc') return this.$t('market.sort.priceAsc')
+        return `${this.$t('market.columns.price')} ⇅`
+      }
+      return this.$t(s.labelKey)
+    },
     onIconError(coin) {
       if (coin.remoteIconUrl && coin.iconUrl !== coin.remoteIconUrl) {
         coin.iconUrl = coin.remoteIconUrl
@@ -273,12 +300,15 @@ export default {
   }
 }
 .search-icon {
-  font-size: 20px;
+  width: 20px;
+  height: 20px;
   color: var(--text-tertiary);
   margin-right: 10px;
+  flex-shrink: 0;
 }
 .search-input {
   flex: 1;
+  min-width: 0;
   font-size: 18px;
   color: var(--text-primary);
   padding: 12px 0;
@@ -290,6 +320,30 @@ export default {
 .search-input::placeholder {
   color: var(--text-tertiary);
 }
+.search-clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-left: 6px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s ease, color 0.2s ease;
+  svg {
+    width: 15px;
+    height: 15px;
+  }
+  &:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--text-primary);
+  }
+}
 
 .sort-row {
   margin-bottom: 12px;
@@ -300,8 +354,8 @@ export default {
 .sort-inner {
   display: flex;
   flex-direction: row;
-  gap: 8px;
-  padding-right: 16px;
+  justify-content: flex-start;
+  gap: 14px;
 }
 .sort-tab {
   background: transparent;
@@ -346,16 +400,16 @@ export default {
   min-width: 0;
   font-size: 14px;
   font-weight: 500;
-  color: var(--text-tertiary);
+  color: rgba(148, 163, 184, 0.82);
 }
 .col-price {
-  width: 150px;
+  width: 140px;
   flex-shrink: 0;
-  margin-right: 36px;
+  margin-right: 64px;
   text-align: right;
   font-size: 14px;
   font-weight: 500;
-  color: var(--text-tertiary);
+  color: rgba(148, 163, 184, 0.82);
 }
 .col-chg {
   width: 96px;
@@ -363,7 +417,7 @@ export default {
   text-align: center;
   font-size: 14px;
   font-weight: 500;
-  color: var(--text-tertiary);
+  color: rgba(148, 163, 184, 0.82);
 }
 
 .loading-wrap {
@@ -471,9 +525,9 @@ export default {
   text-overflow: ellipsis;
 }
 .coin-price {
-  width: 150px;
+  width: 140px;
   flex-shrink: 0;
-  margin-right: 36px;
+  margin-right: 64px;
   font-size: 20px;
   font-weight: 600;
   color: var(--text-primary);

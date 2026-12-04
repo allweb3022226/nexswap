@@ -17,8 +17,10 @@ $adminDir = Join-Path $rootDir "uchange-admin"
 
 try {
     Write-Host "============================================"
-    Write-Host "[1/5] Pulling latest code from Git..."
+    Write-Host "[1/6] Pulling latest code from Git..."
     Set-Location $rootDir
+    git checkout -- uchange-frontend/dist uchange-admin/dist 2>$null
+    git clean -fd uchange-frontend/dist uchange-admin/dist 2>$null
     git pull
     if ($LASTEXITCODE -ne 0) { throw "git pull failed (exit code $LASTEXITCODE)" }
 

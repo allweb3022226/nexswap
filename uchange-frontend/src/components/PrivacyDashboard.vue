@@ -66,7 +66,7 @@ export default {
 <style scoped>
 .privacy-wrap {
   width: 100%;
-  margin-bottom: 14px;
+  margin-bottom: 22px;
   box-sizing: border-box;
 }
 
@@ -75,8 +75,8 @@ export default {
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--border-light);
-  border-radius: 20px;
-  padding: 16px 20px;
+  border-radius: 24px;
+  padding: 24px 26px;
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.24);
 }
 
@@ -84,27 +84,27 @@ export default {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: 12px;
+  margin-bottom: 20px;
 }
 
 .dash-left {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
   min-width: 0;
 }
 
 .dash-dots {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 9px;
   flex-shrink: 0;
 }
 
 .dot {
-  width: 10px;
-  height: 10px;
+  width: 15px;
+  height: 15px;
   border-radius: 50%;
 }
 .dot.red { background: #FF5F56; }
@@ -112,10 +112,10 @@ export default {
 .dot.green { background: #10B981; }
 
 .dash-title {
-  font-size: 14px;
+  font-size: 20px;
   font-weight: 600;
   color: var(--text-secondary);
-  letter-spacing: 0.6px;
+  letter-spacing: 0.8px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -124,17 +124,17 @@ export default {
 .dash-status {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 12px;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 16px;
   background: rgba(16, 185, 129, 0.1);
   border: 1px solid rgba(16, 185, 129, 0.28);
   flex-shrink: 0;
 }
 
 .status-dot {
-  width: 6px;
-  height: 6px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   background: var(--accent-emerald);
   box-shadow: 0 0 6px rgba(16, 185, 129, 0.75);
@@ -147,24 +147,24 @@ export default {
 }
 
 .status-text {
-  font-size: 13px;
+  font-size: 18px;
   font-weight: 600;
-  color: #34D399;
+  color: var(--accent-emerald);
   line-height: 1;
 }
 
 .term-body {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 14px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 .term-line {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 14px;
+  gap: 8px;
+  font-size: 20px;
   line-height: 1.4;
   white-space: nowrap;
   overflow: hidden;
@@ -178,13 +178,13 @@ export default {
 }
 
 .term-line--primary {
-  color: #34D399;
+  color: var(--accent-emerald);
   font-weight: 500;
 }
 
 .cursor {
   display: inline-block;
-  color: #34D399;
+  color: var(--accent-emerald);
   animation: blink-cur 1s steps(1) infinite;
 }
 
@@ -203,9 +203,9 @@ export default {
 }
 
 .term-addr-line {
-  padding-left: 16px;
-  font-size: 13px;
-  color: #10B981;
+  padding-left: 22px;
+  font-size: 20px;
+  color: var(--accent-emerald);
   font-weight: 600;
   line-height: 1.4;
   white-space: nowrap;

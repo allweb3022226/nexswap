@@ -42,22 +42,22 @@ const { t } = useI18n()
 
 <style lang="scss">
 :root {
-  --bg-main: #0B0E11;
-  --bg-card: rgba(19, 23, 29, 0.88);
+  --bg-main: #080A0C;
+  --bg-card: #111418;
   --bg-input: rgba(255, 255, 255, 0.035);
-  --border-light: rgba(255, 255, 255, 0.08);
-  --border-glow: rgba(16, 185, 129, 0.28);
+  --border-light: rgba(255, 255, 255, 0.06);
+  --border-glow: rgba(0, 229, 176, 0.26);
   
-  --text-primary: #F8FAFC;
-  --text-secondary: #94A3B8;
-  --text-tertiary: #64748B;
+  --text-primary: #F3F4F6;
+  --text-secondary: #8B95A5;
+  --text-tertiary: #5B6472;
   
-  --accent-cyan: #10B981;
-  --accent-emerald: #10B981;
+  --accent-cyan: #00E5B0;
+  --accent-emerald: #00E5B0;
   --accent-red: #F43F5E;
   
-  --grad-primary: linear-gradient(135deg, #34D399, #10B981);
-  --grad-btn: linear-gradient(180deg, #12C48B 0%, #0EA371 100%);
+  --grad-primary: linear-gradient(135deg, #1AF0BD, #00C99A);
+  --grad-btn: linear-gradient(180deg, #00E5B0 0%, #00C898 100%);
   
   --font-main: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
@@ -81,7 +81,7 @@ body,
   min-height: 100%;
   background: var(--bg-main);
   background-image: 
-    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(16, 185, 129, 0.07) 0%, transparent 60%);
+    radial-gradient(ellipse 80% 40% at 50% -10%, rgba(0, 229, 176, 0.05) 0%, transparent 60%);
   background-attachment: fixed;
   color: var(--text-primary);
   font-family: var(--font-main);

@@ -22,10 +22,10 @@
             v-for="s in sorts"
             :key="s.key"
             class="sort-tab"
-            :class="{ 'sort-active': isSortActive(s.key) }"
-            @click="onSortClick(s.key)"
+            :class="{ 'sort-active': sortBy === s.key }"
+            @click="sortBy = s.key"
           >
-            <span class="sort-text">{{ getSortLabel(s) }}</span>
+            <span class="sort-text">{{ $t(s.labelKey) }}</span>
           </button>
         </div>
       </div>
@@ -102,7 +102,8 @@ export default {
       visibleCount: 20,
       sorts: [
         { key: 'market_cap', labelKey: 'market.sort.marketCap' },
-        { key: 'price', labelKey: 'market.columns.price' },
+        { key: 'price_desc', labelKey: 'market.sort.priceDesc' },
+        { key: 'price_asc', labelKey: 'market.sort.priceAsc' },
         { key: 'gain', labelKey: 'market.sort.gain' },
         { key: 'loss', labelKey: 'market.sort.loss' },
       ],
@@ -197,25 +198,6 @@ export default {
   methods: {
     fmtUsd,
     fmtChange,
-    isSortActive(key) {
-      if (key === 'price') return this.sortBy === 'price_desc' || this.sortBy === 'price_asc'
-      return this.sortBy === key
-    },
-    onSortClick(key) {
-      if (key === 'price') {
-        this.sortBy = this.sortBy === 'price_desc' ? 'price_asc' : 'price_desc'
-        return
-      }
-      this.sortBy = key
-    },
-    getSortLabel(s) {
-      if (s.key === 'price') {
-        if (this.sortBy === 'price_desc') return this.$t('market.sort.priceDesc')
-        if (this.sortBy === 'price_asc') return this.$t('market.sort.priceAsc')
-        return `${this.$t('market.columns.price')} ⇅`
-      }
-      return this.$t(s.labelKey)
-    },
     onIconError(coin) {
       if (coin.remoteIconUrl && coin.iconUrl !== coin.remoteIconUrl) {
         coin.iconUrl = coin.remoteIconUrl
@@ -300,18 +282,18 @@ export default {
   }
 }
 .search-icon {
-  width: 20px;
-  height: 20px;
+  width: 26px;
+  height: 26px;
   color: var(--text-tertiary);
-  margin-right: 10px;
+  margin-right: 12px;
   flex-shrink: 0;
 }
 .search-input {
   flex: 1;
   min-width: 0;
-  font-size: 18px;
+  font-size: 24px;
   color: var(--text-primary);
-  padding: 12px 0;
+  padding: 16px 0;
   background: transparent;
   border: none;
   outline: none;
@@ -354,68 +336,71 @@ export default {
 .sort-inner {
   display: flex;
   flex-direction: row;
-  justify-content: flex-start;
-  gap: 14px;
+  justify-content: space-between;
+  gap: 10px;
 }
 .sort-tab {
-  background: transparent;
-  border: none;
-  border-radius: 10px;
-  padding: 8px 14px;
+  background: #14171B;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  padding: 12px 18px;
   flex-shrink: 0;
   cursor: pointer;
   transition: all 0.2s ease;
   &:hover {
-    background: rgba(255, 255, 255, 0.05);
+    background: #1A1E24;
+    border-color: rgba(255, 255, 255, 0.12);
   }
   &:active { transform: scale(0.96); }
 }
 .sort-active {
-  background: rgba(16, 185, 129, 0.14);
+  background: var(--grad-btn);
+  border-color: transparent;
   &:hover {
-    background: rgba(16, 185, 129, 0.18);
+    background: var(--grad-btn);
+    border-color: transparent;
   }
 }
 .sort-text {
-  font-size: 16px;
+  font-size: 22px;
   font-weight: 500;
   color: var(--text-secondary);
   transition: color 0.2s ease;
 }
 .sort-active .sort-text {
-  color: #34D399;
-  font-weight: 600;
+  color: #03140E;
+  font-weight: 700;
 }
 
 .col-header {
   display: flex;
   flex-direction: row;
   align-items: center;
-  padding: 4px 8px 2px;
+  padding: 6px 8px 4px;
   gap: 12px;
   box-sizing: border-box;
 }
 .col-name {
   flex: 1;
   min-width: 0;
-  font-size: 14px;
+  font-size: 18px;
   font-weight: 500;
   color: rgba(148, 163, 184, 0.82);
 }
 .col-price {
-  width: 140px;
+  width: 160px;
   flex-shrink: 0;
-  margin-right: 64px;
+  margin-right: 42px;
   text-align: right;
-  font-size: 14px;
+  font-size: 18px;
   font-weight: 500;
   color: rgba(148, 163, 184, 0.82);
 }
 .col-chg {
-  width: 96px;
+  width: 124px;
   flex-shrink: 0;
   text-align: center;
-  font-size: 14px;
+  font-size: 18px;
   font-weight: 500;
   color: rgba(148, 163, 184, 0.82);
 }
@@ -461,7 +446,7 @@ export default {
   border: none;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: 0;
-  padding: 14px 8px;
+  padding: 18px 8px;
   width: 100%;
   box-sizing: border-box;
   cursor: default;
@@ -476,13 +461,13 @@ export default {
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   flex: 1;
   min-width: 0;
 }
 .coin-av {
-  width: 44px;
-  height: 44px;
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -490,7 +475,7 @@ export default {
   flex-shrink: 0;
 }
 .av-text {
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 700;
 }
 .coin-logo {
@@ -502,7 +487,7 @@ export default {
 .coin-info {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
   flex: 1;
   min-width: 0;
   overflow: hidden;
@@ -510,7 +495,7 @@ export default {
 .coin-sym-title {
   display: block;
   width: 100%;
-  font-size: 20px;
+  font-size: 26px;
   font-weight: 700;
   color: var(--text-primary);
   line-height: 1.2;
@@ -518,17 +503,17 @@ export default {
 .coin-sub {
   display: block;
   width: 100%;
-  font-size: 14px;
+  font-size: 18px;
   color: var(--text-secondary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .coin-price {
-  width: 140px;
+  width: 160px;
   flex-shrink: 0;
-  margin-right: 64px;
-  font-size: 20px;
+  margin-right: 42px;
+  font-size: 26px;
   font-weight: 600;
   color: var(--text-primary);
   text-align: right;
@@ -536,16 +521,16 @@ export default {
   font-variant-numeric: tabular-nums;
 }
 .chg-pill {
-  width: 96px;
-  border-radius: 10px;
-  padding: 7px 8px;
+  width: 124px;
+  border-radius: 12px;
+  padding: 10px 10px;
   margin: 0;
   text-align: center;
   box-sizing: border-box;
   flex-shrink: 0;
 }
 .chg-text {
-  font-size: 16px;
+  font-size: 22px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }

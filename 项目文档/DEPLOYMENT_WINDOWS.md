@@ -32,14 +32,14 @@ cd nexswap
 后端目录：
 
 ```powershell
-cd .\myprogram
+cd .\uchange-backend
 npm install
 ```
 
 前端目录（如需重新构建）：
 
 ```powershell
-cd ..\nexswap
+cd ..\uchange-frontend
 npm install
 npm run build
 ```
@@ -48,7 +48,7 @@ npm run build
 
 ## 4. 环境变量配置（重点）
 
-在 `myprogram` 目录配置 `.env`（或系统环境变量）：
+在 `uchange-backend` 目录配置 `.env`（或系统环境变量）：
 
 ```env
 # CoinGecko
@@ -74,7 +74,7 @@ COINGECKO_RETRY_LIMIT=3
 ## 5. 本地启动验证
 
 ```powershell
-cd C:\srv\nexswap\myprogram
+cd C:\srv\nexswap\uchange-backend
 npm start
 ```
 
@@ -98,7 +98,7 @@ npm i -g pm2 pm2-logrotate
 启动后端：
 
 ```powershell
-cd C:\srv\nexswap\myprogram
+cd C:\srv\nexswap\uchange-backend
 pm2 start .\bin\www --name nexswap-api
 pm2 save
 pm2 install pm2-logrotate
@@ -129,7 +129,7 @@ pm2 monit
 
 ## 8. 当前行情接口策略
 
-所有业务 HTTP API 统一挂在 **`/api`** 前缀下（例如 `/api/login`、`/api/market/simple`）；`myprogram/public` 下的静态文件仍按原路径直接访问。
+所有业务 HTTP API 统一挂在 **`/api`** 前缀下（例如 `/api/login`、`/api/market/simple`）；`uchange-backend/public` 下的静态文件仍按原路径直接访问。
 
 - `GET /api/market/simple`：只读数据库（快）
 - `POST /api/market/sync`：手动触发上游同步写库

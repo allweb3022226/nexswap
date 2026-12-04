@@ -82,7 +82,7 @@ router.post('/action', checkToken, actionLimiter, async function (req, res) {
        成功 → 改 paid → 200
 ```
 
-参考完整代码：`myprogram/routes/api/user/Commission.js` POST `/withdraw`。
+参考完整代码：`uchange-backend/routes/api/user/Commission.js` POST `/withdraw`。
 
 ---
 

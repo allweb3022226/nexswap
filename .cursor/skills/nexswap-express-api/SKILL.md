@@ -56,7 +56,7 @@ description: >-
 
 ## 何时使用本 Skill
 
-编写或修改 `myprogram/routes/api/**`，尤其是写操作（扣余额、建记录、链上/第三方）及防重复、并发、事务。
+编写或修改 `uchange-backend/routes/api/**`，尤其是写操作（扣余额、建记录、链上/第三方）及防重复、并发、事务。
 
 ---
 
@@ -250,7 +250,7 @@ try {
 
 ## 参考实现
 
-- 写操作完整范例：`myprogram/routes/api/user/Commission.js` — `POST /withdraw`
+- 写操作完整范例：`uchange-backend/routes/api/user/Commission.js` — `POST /withdraw`
 - 读操作范例：同文件 — `GET /commissions`
 - 新手示例集：[examples.md](examples.md)（含补偿事务完整代码 **示例 5**）
 - 常见问题排查：[troubleshooting.md](troubleshooting.md)

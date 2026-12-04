@@ -1,0 +1,64 @@
+# =============================================================================
+# Nexswap Caddyfile
+#
+# 默认监听 :80（支持 localhost、服务器 IP 及任意指向本机的域名 HTTP 访问）
+# 若需 Caddy 自动申请并续期 HTTPS 证书，请将 :80 改为你的真实域名，例如：
+#   www.uchange.cc {
+# =============================================================================
+
+:80 {
+	encode zstd gzip
+
+	# 代币图标：../uchange-backend/public/icons/
+	handle_path /icons/* {
+		root * ../uchange-backend/public/icons
+		header Cache-Control "public, max-age=2592000"
+		file_server
+	}
+
+	# 行情图标：../uchange-backend/public/market-icons/
+	handle_path /market-icons/* {
+		root * ../uchange-backend/public/market-icons
+		header Cache-Control "public, max-age=2592000"
+		file_server
+	}
+
+	# APP 安装包下载
+	handle /download/uchange.apk {
+		reverse_proxy 127.0.0.1:3000 {
+			flush_interval -1
+		}
+	}
+
+	# 后端 API
+	handle /api/* {
+		reverse_proxy 127.0.0.1:3000 {
+			flush_interval -1
+		}
+	}
+
+	# 管理后台 SPA（/admin -> /admin/）
+	redir /admin /admin/ 301
+	handle_path /admin/* {
+		root * ../uchange-admin/dist
+		@admin_index path / /index.html
+		header @admin_index Cache-Control "no-cache, no-store, must-revalidate"
+		@admin_assets path /assets/*
+		header @admin_assets Cache-Control "public, max-age=604800, immutable"
+		try_files {path} {path}/ /index.html
+		file_server
+	}
+
+	# 用户端前端 SPA（uchange-frontend/dist）
+	handle {
+		root * ../uchange-frontend/dist
+		@spa_index path / /index.html
+		header @spa_index Cache-Control "no-cache, no-store, must-revalidate"
+		@spa_assets path /assets/*
+		header @spa_assets Cache-Control "public, max-age=604800, immutable"
+		@spa_static path_regexp \.(ico|png|jpg|jpeg|gif|svg|webp|woff2?|ttf|eot)$
+		header @spa_static Cache-Control "public, max-age=2592000"
+		try_files {path} {path}/ /index.html
+		file_server
+	}
+}

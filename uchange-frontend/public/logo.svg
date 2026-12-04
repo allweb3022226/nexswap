@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="bladeTop" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#A7F3D0" />
+    </linearGradient>
+    <linearGradient id="bladeBottom" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+  </defs>
+
+  <!-- Upper-right exchange blade -->
+  <path
+    d="M26 46 L54 18 H98 L76 40 H56 L38 58 Z"
+    fill="url(#bladeTop)"
+  />
+
+  <!-- Center nexus diamond -->
+  <path
+    d="M60 51 L69 60 L60 69 L51 60 Z"
+    fill="#6EE7B7"
+  />
+
+  <!-- Lower-left exchange blade (180° rotational mirror) -->
+  <path
+    d="M94 74 L66 102 H22 L44 80 H64 L82 62 Z"
+    fill="url(#bladeBottom)"
+  />
+</svg>

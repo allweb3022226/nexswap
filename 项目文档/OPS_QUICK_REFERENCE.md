@@ -5,14 +5,14 @@
 ## 1) 常用路径
 
 - 项目根目录：`C:\srv\nexswap`
-- 后端目录：`C:\srv\nexswap\myprogram`
+- 后端目录：`C:\srv\nexswap\uchange-backend`
 
 ---
 
 ## 2) 启动与重启
 
 ```powershell
-cd C:\srv\nexswap\myprogram
+cd C:\srv\nexswap\uchange-backend
 npm start
 ```
 
